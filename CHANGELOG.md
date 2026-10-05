@@ -24,6 +24,10 @@ Versioning](https://semver.org/spec/v2.0.0.html).
   coverage reporting.
 - Replaced path string concatenation in `findFiles` with `path.join`. 
 
+### Removed
+
+- Removed relative path usage from `getWebsiteGeneratorConfig`.
+
 ### Fixed
 
 - Fixed the `switch` block in the `website-generator` bin script.
