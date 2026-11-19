@@ -18,6 +18,7 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 - Added path normalisation to `getContentTemplate`.
 - Added path normalisation to `getPartialTemplates`.
 - Added `DIRECTORIES` constants to `generate` and `serve` scripts.
+- Added scheduling for file changes when file watching.
 
 ### Changed
 
