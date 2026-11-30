@@ -21,6 +21,7 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 - Added scheduling for file changes when file watching.
 - Added file logging to the Web Socket Server reload messaging.
 - Added a call to `generate` on the first call of `serve` script.
+- Added debugging to the `init` boilerplate files.
 
 ### Changed
 
