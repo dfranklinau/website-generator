@@ -8,6 +8,13 @@ used to customise the output of HTML.
 
 ## Types of variables
 
+:::tip
+The boilerplate template created by `npx website-generator init` includes a
+`debug` [partial](types-of-templates.md#partial-templates) that outputs the
+value of all template variables to the page, which can help with seeing what
+properties are accessible on each page.
+:::
+
 ### `config`
 
 The `website-generator.config.json` contents are made available in the `config`
