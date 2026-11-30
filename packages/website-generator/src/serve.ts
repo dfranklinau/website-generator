@@ -110,7 +110,6 @@ const httpServer = http.createServer(async (request, response) => {
 });
 
 export function serve() {
-  console.log(httpServer);
   // Start the HTTP server.
   httpServer.listen(PORT, () => {
     console.log(`HTTP server is running on port: ${PORT}`);
