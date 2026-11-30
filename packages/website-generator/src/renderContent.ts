@@ -49,10 +49,9 @@ const getContentOutput = (props: GetContentOutputProps): string => {
     .slice(2);
 
   // Remove the Markdown extension from the file name.
-  const filename =
-    content.name.endsWith('.md')
-      ? content.name.slice(0, -3)
-      : null;
+  const filename = content.name.endsWith('.md')
+    ? content.name.slice(0, -3)
+    : null;
 
   const contentTemplate = getContentTemplate(
     template,
