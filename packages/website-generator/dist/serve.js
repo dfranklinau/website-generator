@@ -12,7 +12,14 @@ const ws_1 = require("ws");
 const node_buffer_1 = require("node:buffer");
 const generate_1 = require("./generate");
 const constants_1 = require("./config/constants");
-const CONTENT = path_1.default.resolve(constants_1.DIRECTORIES.CONTENT);
+const PATHS = [
+    path_1.default.resolve(constants_1.DIRECTORIES.ASSETS),
+    path_1.default.resolve(constants_1.DIRECTORIES.CONTENT),
+    path_1.default.resolve(constants_1.DIRECTORIES.HELPERS),
+    path_1.default.resolve(constants_1.DIRECTORIES.TEMPLATES),
+    path_1.default.resolve(constants_1.DIRECTORIES.SHORTCODES),
+    path_1.default.resolve(constants_1.DIRECTORIES.STATIC),
+];
 const ROOT = path_1.default.resolve(constants_1.DIRECTORIES.BUILD);
 const PORT = 8000;
 const WS_PORT = 8001;
@@ -84,8 +91,8 @@ function serve() {
     wsServer.on('listening', () => {
         console.log(`WebSocket Server is running on port: ${WS_PORT}`);
     });
-    wsServer.on('reload', () => {
-        console.log('Reloading...');
+    wsServer.on('reload', (filepaths) => {
+        console.log(`\nReloading for the following paths:\n${filepaths.join('\n')}`);
         wsServer.clients.forEach((client) => client.send('RELOAD'));
     });
     let timer;
@@ -102,17 +109,17 @@ function serve() {
                 break;
         }
         timer = setTimeout(() => {
-            callback();
+            callback(Array.from(files));
             files.clear();
         }, 1000);
     };
     chokidar_1.default
-        .watch(CONTENT, {
+        .watch(PATHS, {
         ignoreInitial: true,
     })
         .on('all', (event, filepath) => {
-        schedule(event, filepath, () => {
-            (0, generate_1.generate)().then(() => wsServer.emit('reload'));
+        schedule(event, filepath, (filepaths) => {
+            (0, generate_1.generate)().then(() => wsServer.emit('reload', filepaths));
         });
     });
 }

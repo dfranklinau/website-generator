@@ -7,8 +7,20 @@ import { Buffer } from 'node:buffer';
 import { generate } from './generate';
 import { DIRECTORIES } from './config/constants';
 
-const CONTENT = path.resolve(DIRECTORIES.CONTENT);
+// The paths to watch, that will trigger a rebuild.
+const PATHS = [
+  path.resolve(DIRECTORIES.ASSETS),
+  path.resolve(DIRECTORIES.CONTENT),
+  path.resolve(DIRECTORIES.HELPERS),
+  path.resolve(DIRECTORIES.TEMPLATES),
+  path.resolve(DIRECTORIES.SHORTCODES),
+  path.resolve(DIRECTORIES.STATIC),
+];
+
+// The path where all content is served from.
 const ROOT = path.resolve(DIRECTORIES.BUILD);
+
+// The ports for the HTTP server and Web Socket server, respectively.
 const PORT = 8000;
 const WS_PORT = 8001;
 
@@ -115,15 +127,21 @@ export function serve() {
 
   // Send a message to each client when the WebSocket server receives a `reload`
   // event.
-  wsServer.on('reload', () => {
-    console.log('Reloading...');
+  wsServer.on('reload', (filepaths: string[]) => {
+    console.log(
+      `\nReloading for the following paths:\n${filepaths.join('\n')}`,
+    );
     wsServer.clients.forEach((client) => client.send('RELOAD'));
   });
 
   let timer: NodeJS.Timeout;
   let files: Set<string> = new Set();
 
-  const schedule = (event: string, file: string, callback: () => void) => {
+  const schedule = (
+    event: string,
+    file: string,
+    callback: (filepaths: string[]) => void,
+  ) => {
     clearTimeout(timer);
 
     switch (event) {
@@ -137,7 +155,7 @@ export function serve() {
     }
 
     timer = setTimeout(() => {
-      callback();
+      callback(Array.from(files));
       files.clear();
     }, 1000);
   };
@@ -145,12 +163,12 @@ export function serve() {
   // Start file watching and call `generate` whenever files change; then send a
   // reload event to the WebSocket server after `generate` is successful.
   chokidar
-    .watch(CONTENT, {
+    .watch(PATHS, {
       ignoreInitial: true,
     })
     .on('all', (event, filepath) => {
-      schedule(event, filepath, () => {
-        generate().then(() => wsServer.emit('reload'));
+      schedule(event, filepath, (filepaths: string[]) => {
+        generate().then(() => wsServer.emit('reload', filepaths));
       });
     });
 }
