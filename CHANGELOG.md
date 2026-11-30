@@ -31,6 +31,7 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 - Removed relative path usage from `getWebsiteGeneratorConfig`.
 - Removed relative file paths from fixtures.
 - Removed trailing slashes from `DIRECTORIES` constants.
+- Removed the `section.children` property from the `page` template variable.
 
 ### Fixed
 

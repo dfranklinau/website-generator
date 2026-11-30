@@ -37,7 +37,7 @@ const getContentOutput = (props: GetContentOutputProps): string => {
     data,
     globalMatter,
     renderer,
-    sectionMatter,
+    sectionMatter = {},
     parentSection,
     template,
   } = props;
@@ -59,6 +59,8 @@ const getContentOutput = (props: GetContentOutputProps): string => {
     filename,
   );
 
+  const { children, ...sectionMatterForPage } = sectionMatter;
+
   const variables = {
     data: data?.json,
     global: globalMatter,
@@ -67,7 +69,7 @@ const getContentOutput = (props: GetContentOutputProps): string => {
     },
     page: {
       ...content.markdown.matter,
-      ...sectionMatter,
+      ...sectionMatterForPage,
       toc: content.markdown.options.toc,
     },
     section: {

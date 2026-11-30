@@ -11,7 +11,7 @@ const getContentTemplate_1 = require("./utils/getContentTemplate");
 const getPageTitle_1 = require("./utils/getPageTitle");
 const saveContentToFile_1 = require("./utils/saveContentToFile");
 const getContentOutput = (props) => {
-    const { content, data, globalMatter, renderer, sectionMatter, parentSection, template, } = props;
+    const { content, data, globalMatter, renderer, sectionMatter = {}, parentSection, template, } = props;
     const contentDirectories = path_1.default
         .parse(content.filePath)
         .dir.split(path_1.default.sep)
@@ -20,6 +20,7 @@ const getContentOutput = (props) => {
         ? content.name.slice(0, -3)
         : null;
     const contentTemplate = (0, getContentTemplate_1.getContentTemplate)(template, contentDirectories, filename);
+    const { children, ...sectionMatterForPage } = sectionMatter;
     const variables = {
         data: data?.json,
         global: globalMatter,
@@ -28,7 +29,7 @@ const getContentOutput = (props) => {
         },
         page: {
             ...content.markdown.matter,
-            ...sectionMatter,
+            ...sectionMatterForPage,
             toc: content.markdown.options.toc,
         },
         section: {
