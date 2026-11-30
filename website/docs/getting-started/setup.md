@@ -49,11 +49,6 @@ project
 
 ## Folders
 
-:::info
-See [Creating a website](/website-generator/category/creating-a-website/) for a
-detailed overview of each folder's purpose.
-:::
-
 ### `content`
 
 The `content` folder is where website content is stored. Markdown files and
