@@ -109,7 +109,10 @@ const httpServer = http.createServer(async (request, response) => {
   }
 });
 
-export function serve() {
+export async function serve() {
+  // Run an initial build.
+  await generate();
+
   // Start the HTTP server.
   httpServer.listen(PORT, () => {
     console.info(`HTTP server is running on port: ${PORT}`);
