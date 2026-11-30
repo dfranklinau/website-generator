@@ -82,16 +82,16 @@ const httpServer = http_1.default.createServer(async (request, response) => {
 });
 function serve() {
     httpServer.listen(PORT, () => {
-        console.log(`HTTP server is running on port: ${PORT}`);
+        console.info(`HTTP server is running on port: ${PORT}`);
     });
     const wsServer = new ws_1.WebSocketServer({
         port: WS_PORT,
     });
     wsServer.on('listening', () => {
-        console.log(`WebSocket Server is running on port: ${WS_PORT}`);
+        console.info(`WebSocket Server is running on port: ${WS_PORT}`);
     });
     wsServer.on('reload', (filepaths) => {
-        console.log(`\nReloading for the following paths:\n${filepaths.join('\n')}`);
+        console.info(`\nReloading for the following paths:\n${filepaths.join('\n')}`);
         wsServer.clients.forEach((client) => client.send('RELOAD'));
     });
     let timer;

@@ -112,7 +112,7 @@ const httpServer = http.createServer(async (request, response) => {
 export function serve() {
   // Start the HTTP server.
   httpServer.listen(PORT, () => {
-    console.log(`HTTP server is running on port: ${PORT}`);
+    console.info(`HTTP server is running on port: ${PORT}`);
   });
 
   // Start the WebSocket server.
@@ -121,13 +121,13 @@ export function serve() {
   });
 
   wsServer.on('listening', () => {
-    console.log(`WebSocket Server is running on port: ${WS_PORT}`);
+    console.info(`WebSocket Server is running on port: ${WS_PORT}`);
   });
 
   // Send a message to each client when the WebSocket server receives a `reload`
   // event.
   wsServer.on('reload', (filepaths: string[]) => {
-    console.log(
+    console.info(
       `\nReloading for the following paths:\n${filepaths.join('\n')}`,
     );
     wsServer.clients.forEach((client) => client.send('RELOAD'));
