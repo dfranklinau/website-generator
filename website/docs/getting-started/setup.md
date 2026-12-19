@@ -4,11 +4,6 @@ description: How to structure directories and where to place content.
 sidebar_position: 2
 ---
 
-:::tip
-With `website-generator` installed, run `npx website-generator init` from the
-root directory to set up a starter website with all of the below folders.
-:::
-
 website-generator works by parsing files within the following folders at the
 root of the project it is installed in:
 
@@ -46,6 +41,19 @@ project
    ├── script.js
    └── image.png
 ```
+
+## Create a starter website
+
+With `website-generator` installed, run `npx website-generator init` from the
+root directory to set up a starter website.
+
+This website contains examples of all concepts.
+
+A debug partial will be created under
+[`templates/_partials/debug.hbs`](https://github.com/dfranklinau/website-generator/tree/main/packages/website-generator/init/templates/_partials/debug.hbs)
+and referenced in all templates. This can be used to understand what [template
+variables](../creating-a-website/using-templates/using-variables.md) are
+available.
 
 ## Folders
 
