@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { DIRECTORIES } from './config/constants';
 import { readFile } from './utils/readFile';
-import type { Renderer } from './Renderer';
+import type { RenderContextType, Renderer } from './Renderer';
 
 async function generateErrorDocuments(props: {
   config: Record<string, unknown>;
@@ -20,8 +20,8 @@ async function generateErrorDocuments(props: {
       head: {
         title: config.errorDocument404Title || '404',
       },
-    }),
+    } satisfies RenderContextType),
   );
 }
 
-export { generateErrorDocuments }
+export { generateErrorDocuments };

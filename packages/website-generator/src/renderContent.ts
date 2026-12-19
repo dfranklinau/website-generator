@@ -12,7 +12,7 @@ import type {
   PreparedContentType,
   PreparedFileType,
 } from './prepareContent';
-import type { Renderer } from './Renderer';
+import type { RenderContextType, Renderer } from './Renderer';
 
 type RenderContentProps = {
   content: PreparedContentTreeType;
@@ -61,7 +61,7 @@ const getContentOutput = (props: GetContentOutputProps): string => {
 
   const { children, ...sectionMatterForPage } = sectionMatter;
 
-  const variables = {
+  const variables: Omit<RenderContextType, 'content'> = {
     data: data?.json,
     global: globalMatter,
     head: {
@@ -82,7 +82,7 @@ const getContentOutput = (props: GetContentOutputProps): string => {
     {
       ...variables,
       content: content.markdown.content,
-    },
+    } satisfies RenderContextType,
     {
       baseTemplate: contentTemplate,
     },

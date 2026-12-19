@@ -2,7 +2,7 @@ import { convertShortcodeBlockMatchesToPairs } from './utils/convertShortcodeBlo
 import { getShortcodeAttributes } from './utils/getShortcodeAttributes';
 
 import type { MarkdownParser } from './MarkdownParser';
-import type { Renderer } from './Renderer';
+import type { RenderContextType, Renderer } from './Renderer';
 import type {
   ShortcodeBlockPairType,
   ShortcodeBlockPairsType,
@@ -102,7 +102,7 @@ export const parseShortcodes = (props: ParseShortcodesProps): string => {
               markdownParser,
             );
             const content = renderer.render(
-              { content: '', params },
+              { content: '', params } satisfies RenderContextType,
               {
                 baseTemplate: shortcode.template,
                 stripNewlines: true,

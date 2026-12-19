@@ -15,6 +15,23 @@ type RuntimeType = {
   };
 };
 
+type HandlebarsTemplateContextType = {
+  config: Record<string, unknown>;
+  content: string;
+  data?: Record<string, unknown>;
+  global?: Record<string, unknown>;
+  head?: Record<string, unknown>;
+  page?: Record<string, unknown>;
+  params?: Record<string, unknown>;
+  runtime: RuntimeType;
+  section?: Record<string, unknown>;
+};
+
+export type RenderContextType = Omit<
+  HandlebarsTemplateContextType,
+  'config' | 'runtime'
+>;
+
 export class Renderer {
   private _baseTemplate: string;
   private _config: Record<string, unknown>;
@@ -68,15 +85,7 @@ export class Renderer {
   }
 
   public render(
-    view: {
-      content: string;
-      data?: Record<string, unknown>;
-      global?: Record<string, unknown>;
-      head?: Record<string, unknown>;
-      page?: Record<string, unknown>;
-      params?: Record<string, unknown>;
-      section?: Record<string, unknown>;
-    },
+    context: RenderContextType,
     options?: {
       baseTemplate?: string;
       stripNewlines?: boolean;
@@ -94,9 +103,9 @@ export class Renderer {
     const template = Handlebars.compile(templateString);
 
     return template({
-      ...view,
+      ...context,
       config: this._config,
       runtime: this._runtime,
-    });
+    } satisfies HandlebarsTemplateContextType);
   }
 }
