@@ -18,6 +18,7 @@ const SOURCE = [
   "LICENSE",
   "packages/website-generator/README.md",
   "packages/website-generator/bin",
+  "packages/website-generator/development",
   "packages/website-generator/dist",
   "packages/website-generator/package.json",
 ];

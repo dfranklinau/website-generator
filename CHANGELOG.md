@@ -8,6 +8,12 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 --------------------------------------------------------------------------------
 
+## [Unreleased]
+
+### Fixed
+
+- Added missing development scripts to the release binary.
+
 ## [1.0.0] - 2026-12-19
 
 ### Added
