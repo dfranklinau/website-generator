@@ -4,7 +4,7 @@
 <ul>
   {{#each section.children}}
     <li>
-      {{my-helper @index 3}}: <!-- See: `/helpers/my-helper.js`. -->
+      {{pad-zeroes @index 3}}: <!-- See: `/helpers/my-helper.js`. -->
       <a href="{{outputURL}}">{{markdown.matter.title}}</a>
     </li>
   {{/each}}

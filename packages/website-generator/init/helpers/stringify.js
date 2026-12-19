@@ -2,7 +2,7 @@
  * This helper is used in `partials/debug.hbs`. Common HTML characters are
  * converted to entities.
  *
- * @example 
+ * @example
  * // returns "{ \"a\": \"b\" }"
  * {{stringify { a: "b" }}}
  */
